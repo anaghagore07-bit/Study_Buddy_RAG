@@ -1,2 +1,4 @@
 \- Replaced the damaged unit3.pdf with a working PDF.
 \-"Chunking v1: one PDF page is one chunk. Slides are short and each covers one idea, and the answer key uses page numbers. Weakness: some answers are on 2 pages, and title-only pages are tiny. I'll compare this with better methods later."
+\-"Search v1: BM25 keyword search. Tokenizer: lowercase letters and digits only, with no stopword removal and no stemming. k = 3. Chosen because it is the simplest baseline with no model needed. Embeddings come later for comparison."
+\-"Baseline: page chunks + BM25 keyword search, top 3. Score: X/42. Missed: Q7, Q8, …"
