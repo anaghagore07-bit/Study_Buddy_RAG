@@ -21,3 +21,5 @@
 - Result: 34/42 = 81%, lower than embeddings alone (36/42).
 - Why: equal weight lets BM25's wrong pages push out correct ones.
 - I will not tune the weights on these 42 questions, because that would be practising on the exam.
+
+Answer step uses the top 5 pages from embeddings. Chosen from the top-3/5/10 scores (86/90/95%). I will not change this after seeing the answer results."
