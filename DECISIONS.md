@@ -7,3 +7,10 @@
 - Model: all-MiniLM-L6-v2. It is small (about 90 MB), fast on a laptop CPU, free, and needs no API key. I did not use OpenAI embeddings because they cost money and need a key. A bigger model may be more accurate but slower, so I will test one later.
 - Known limit: this model reads only the first 256 word pieces of a text. My longest page is about 1,185 characters, so a few long pages may be cut off.
 - Search from scratch first (normalized vectors and a dot product in numpy). A vector database (Chroma) comes after.
+## Prediction before running embeddings
+- Q8: I expect embeddings to fix it, because "completely autonomous" and "human oversight" mean the same idea in different words. (Note: I had already seen this in the 3 sample queries, so it is not a blind guess.)
+- Q1: I expect it to be weaker, because "PEAS" is a rare name and the model may not know it. (Also seen in the sample queries.)
+- New guesses (not seen yet):
+  - Will fix: Q__ because ...
+  - Will break: Q__ because ...
+- My guess for the new score: __/42 (the baseline is 32/42)
