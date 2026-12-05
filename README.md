@@ -45,3 +45,4 @@ Baseline (page chunks + BM25, top 3): 32/42 = 76%
 
 Unit V page 61 is a "magnet page." It's the closing slide, and it says "responsible human oversight." It appeared in the top 3 for both Q8 and Q50, even though it only mentions the topic and doesn't explain it. Under my rule, it's not a correct answer for the key.
 "Default retriever: embeddings. Reranking has the same accuracy but is about 50 times slower. Hybrid was worse. Not tuning on 42 questions."
+"Two questions are not in the top 10 (Q20, Q21). The answer page for Q20 holds two unrelated points. The answer page for Q21 is a bare list with no context. Both suggest that page-level chunks are too coarse, so the next experiment is chunking."

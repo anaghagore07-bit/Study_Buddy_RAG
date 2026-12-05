@@ -73,5 +73,5 @@ print("\nMissed questions:")
 for q_no, qtype, hit, top, correct in results:
     if not hit:
         print(f"Q{q_no} ({qtype})")
-        print("   top 3:", top)
+        print(f"   top {K}:", top)
         print("   correct:", correct)
