@@ -15,3 +15,9 @@
   - Will break: Q__ because ...
 - My guess for the new score: __/42 (the baseline is 32/42)
 \-Q32 key: added pages 72–73. They define a CSP and its three components. The original key only had the 4-Queens example. I changed it because the pages truly answer the question, not to raise the score. Both methods were re-run
+
+## Hybrid search v1
+- Method: Reciprocal Rank Fusion of BM25 and embeddings. I did not add raw scores because they are on different scales.
+- Result: 34/42 = 81%, lower than embeddings alone (36/42).
+- Why: equal weight lets BM25's wrong pages push out correct ones.
+- I will not tune the weights on these 42 questions, because that would be practising on the exam.

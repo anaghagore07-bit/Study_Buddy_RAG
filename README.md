@@ -24,8 +24,22 @@ Baseline (page chunks + BM25, top 3): 32/42 = 76%
 | Q40 | Unit V, p. 16 | Unit V, pp. 7, 10 | Right topic, wrong page – the Goal Stack Planning page mentions operators and preconditions, but the detailed explanation is on pages 7 and 10. |
 | Q50 | Unit V, p. 2 | Unit V, pp. 24, 42, 55 | Short page – the introductory page mentions industrial applications but does not explain the challenges of integrating AI into manufacturing. |
 
+
+| Method | Score | Normal | Tricky | Multi-hop |
+|---|---|---|---|---|
+| BM25 (keywords) | 32/42 = 76% | 26/33 | 5/7 | 1/2 |
+| Embeddings (meaning) | 36/42 = 86% | (copy from your run) | (copy) | (copy) |
+| Hybrid (both, equal weight) | 34/42 = 81% | 28/33 | 5/7 | 1/2 |
+
+"Embeddings fixed the questions where the words were different, like Q8."
+"Embeddings once matched 'four elements' with 'four queens' (Q1)."
+"Hybrid was worse than embeddings alone. The keyword search was sure about wrong pages, and they pushed correct pages out."
+
 ### Key findings
 
 - Short pages win: 4 of the 10 incorrectly retrieved pages are shorter than the median page length (413 characters). Q7 (104), Q50 (234), Q21 (305) and Q9 (319). Short title and outline pages can rank highly in BM25.
 
 - Exam-question pages attract matches: Q38 retrieved an IMPORTANT QUESTIONS page containing generic words such as "Explain" and "What is". These pages may need to be removed during a future cleaning experiment.
+
+"Hybrid search (equal-weight RRF) scored 81%, below embeddings alone (86%). BM25's confident wrong answers pushed correct pages out of the top 3."
+

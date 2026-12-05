@@ -5,9 +5,10 @@ import sys
 method = sys.argv[1] if len(sys.argv) > 1 else "bm25"
 if method == "bm25":
     from search import search
-else:
+elif method == "embed":
     from search_embed import search
-print("Method:", method)
+else:
+    from search_hybrid import search
 
 UNIT_FILES = {"I": "unit1.pdf", "II": "unit2.pdf", "III": "unit3.pdf",
               "IV": "unit4.pdf", "V": "unit5.pdf"}
