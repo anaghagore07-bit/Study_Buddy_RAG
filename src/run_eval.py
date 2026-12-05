@@ -1,10 +1,13 @@
 from openpyxl import load_workbook
 import sys
-from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
-from search import search
+method = sys.argv[1] if len(sys.argv) > 1 else "bm25"
+if method == "bm25":
+    from search import search
+else:
+    from search_embed import search
+print("Method:", method)
 
 UNIT_FILES = {"I": "unit1.pdf", "II": "unit2.pdf", "III": "unit3.pdf",
               "IV": "unit4.pdf", "V": "unit5.pdf"}
