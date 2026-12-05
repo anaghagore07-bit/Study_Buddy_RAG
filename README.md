@@ -43,3 +43,4 @@ Baseline (page chunks + BM25, top 3): 32/42 = 76%
 
 "Hybrid search (equal-weight RRF) scored 81%, below embeddings alone (86%). BM25's confident wrong answers pushed correct pages out of the top 3."
 
+Unit V page 61 is a "magnet page." It's the closing slide, and it says "responsible human oversight." It appeared in the top 3 for both Q8 and Q50, even though it only mentions the topic and doesn't explain it. Under my rule, it's not a correct answer for the key.

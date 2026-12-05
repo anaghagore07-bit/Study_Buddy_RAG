@@ -1,5 +1,6 @@
 from openpyxl import load_workbook
 import sys
+import time
 
 
 method = sys.argv[1] if len(sys.argv) > 1 else "bm25"
@@ -7,8 +8,15 @@ if method == "bm25":
     from search import search
 elif method == "embed":
     from search_embed import search
-else:
+elif method == "hybrid":
     from search_hybrid import search
+elif method == "rerank":
+    from search_rerank import search
+else:
+    raise SystemExit("Unknown method: " + method)
+
+K = int(sys.argv[2]) if len(sys.argv) > 2 else 3
+print("Method:", method, "| top", K)
 
 UNIT_FILES = {"I": "unit1.pdf", "II": "unit2.pdf", "III": "unit3.pdf",
               "IV": "unit4.pdf", "V": "unit5.pdf"}
@@ -41,19 +49,22 @@ def correct_ids(unit, pages_text):
 
 
 ws = load_workbook("eval/answer_key.xlsx")["Answer Key"]
-
+elapsed = 0.0
 results = []
 for row in ws.iter_rows(min_row=2, values_only=True):
     q_no, question, qtype, unit, pages_text = row[0], row[1], row[2], row[3], str(row[4])
     if q_no is None or qtype == "No-answer":
         continue
     correct = correct_ids(str(unit).strip(), pages_text)
-    top = [c["id"] for c in search(question, k=3)]
+    start = time.perf_counter()
+    top = [c["id"] for c in search(question, k=K)]
+    elapsed += time.perf_counter() - start
     hit = any(i in correct for i in top)
     results.append((q_no, qtype, hit, top, sorted(correct)))
 
 hits = sum(1 for r in results if r[2])
 print(f"Retrieval score: {hits}/{len(results)} = {hits / len(results):.0%}")
+print(f"Average search time: {elapsed / len(results):.2f} seconds per question")
 for t in ["Normal", "Tricky", "Multi-hop"]:
     rs = [r for r in results if r[1] == t]
     print(f"  {t}: {sum(r[2] for r in rs)}/{len(rs)}")
