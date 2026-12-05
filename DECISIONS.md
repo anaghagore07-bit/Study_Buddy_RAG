@@ -3,3 +3,7 @@
 \-"Search v1: BM25 keyword search. Tokenizer: lowercase letters and digits only, with no stopword removal and no stemming. k = 3. Chosen because it is the simplest baseline with no model needed. Embeddings come later for comparison."
 \-"Baseline: page chunks + BM25 keyword search, top 3. Score: X/42. Missed: Q7, Q8, …"
 \-"Course slides belong to my teacher, so they are not in the repo. data/ is in .gitignore, and I removed it from the history before the first push. For the automated tests I'll use a small sample of my own text."
+## Embeddings v1
+- Model: all-MiniLM-L6-v2. It is small (about 90 MB), fast on a laptop CPU, free, and needs no API key. I did not use OpenAI embeddings because they cost money and need a key. A bigger model may be more accurate but slower, so I will test one later.
+- Known limit: this model reads only the first 256 word pieces of a text. My longest page is about 1,185 characters, so a few long pages may be cut off.
+- Search from scratch first (normalized vectors and a dot product in numpy). A vector database (Chroma) comes after.

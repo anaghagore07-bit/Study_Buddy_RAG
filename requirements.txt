@@ -1,3 +1,4 @@
 pymupdf
 rank_bm25
 openpyxl
+sentence-transformers
