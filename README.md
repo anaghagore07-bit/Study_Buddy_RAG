@@ -46,3 +46,56 @@ Baseline (page chunks + BM25, top 3): 32/42 = 76%
 Unit V page 61 is a "magnet page." It's the closing slide, and it says "responsible human oversight." It appeared in the top 3 for both Q8 and Q50, even though it only mentions the topic and doesn't explain it. Under my rule, it's not a correct answer for the key.
 "Default retriever: embeddings. Reranking has the same accuracy but is about 50 times slower. Hybrid was worse. Not tuning on 42 questions."
 "Two questions are not in the top 10 (Q20, Q21). The answer page for Q20 holds two unrelated points. The answer page for Q21 is a bare list with no context. Both suggest that page-level chunks are too coarse, so the next experiment is chunking."
+
+"Answer step v1 (gpt-oss-20b, top-5 pages): 7/8 no-answer questions correctly refused; 0 normal questions wrongly refused. Failure: Q13. The notes only list DeepMind as a case-study title (Unit II p126). The bot wrote an unsupported paragraph from its own knowledge and cited p126."
+
+Retrieval hit-rate counts a question as found if any key page is in the top results. For Q29 this hid the fact that the page with the actual answer (p47) was not retrieved. The answer step exposed it."
+
+"I used an AI second opinion as a starting point for rating the 42 answers, then verified the problem cases against the slide text."
+
+## Answer step (writing answers from the retrieved pages)
+
+Model: openai/gpt-oss-20b on Groq (free tier). The 5 best pages from the embedding
+search are given to the model. If the pages do not contain the answer, it must reply
+"NOT IN THE NOTES".
+
+### Refusing correctly (8 no-answer questions)
+
+| Prompt version | No-answer refused | Normal questions wrongly refused |
+|---|---|---|
+| v1 (first prompt) | 7/8 | 0 |
+| v2 (stricter prompt) | 8/8 | 1 (Q29) |
+
+- v1 failed Q13: the notes only list DeepMind as a title, but the bot wrote a full
+  paragraph from its own memory and cited the title page.
+- v2 was written after I saw that failure on my own test, so its 8/8 is not a clean
+  result.
+- Q29 was refused because the page with the answer (p47) was not in the top 5.
+  Safe failure, caused by retrieval.
+
+### Quality of the 42 answers (rated by hand)
+
+| Rating | Count |
+|---|---|
+| Correct | 38 |
+| Partly correct | 3 (Q21, Q27, Q50) |
+| Wrong | 1 (Q29, refused) |
+
+- 13 of 42 answers added details that are not in the slides. 4 were major
+  (invented examples or claims: Q1, Q8, Q20, Q21), 9 were minor.
+- The phrase "maximize throughput" appears in 3 answers (Q9, Q19, Q28) but is not in
+  the slides. The model brings it from its own knowledge.
+- The weak answers (Q21, Q27, Q50) and the refusal (Q29) all happened when the page with the
+  answer was not among the 5 retrieved pages.
+
+### How the ratings were made
+I used an AI second opinion as a starting point and checked the problem cases against
+the slide text.
+
+### Limitations
+- Only 50 questions, written by me. Treat the scores as a smoke test, not a benchmark.
+- The retrieval score counts a question as found if any key page is in the top results,
+  so it is lenient (Q29 counted as found even though p47 was missed).
+- The automatic citation check undercounts, because the model sometimes writes
+  "p123" instead of "unit2.pdf-p123".
+- One answer model and one prompt were tested.
