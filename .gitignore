@@ -1,6 +1,13 @@
 .venv/
 __pycache__/
-*.pyc
+.env
+
 data/*.pdf
 data/*.json
 data/*.npy
+
+eval/answers*.json
+eval/review.xlsx
+eval/review.csv
+eval/review_backup.xlsx
+eval/ai_second_opinion.xlsx
