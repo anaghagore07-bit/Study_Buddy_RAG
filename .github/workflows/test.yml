@@ -18,5 +18,5 @@ jobs:
         env:
           RAG_DATA: sample
           RAG_KEY: sample/answer_key.xlsx
-          MIN_SCORE: "0.8"
+          MIN_SCORE: "0.95"
         run: python src/run_eval.py bm25 1
