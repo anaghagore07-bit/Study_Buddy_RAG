@@ -1,7 +1,7 @@
-from openpyxl import load_workbook
+import os
 import sys
 import time
-
+from openpyxl import load_workbook
 
 method = sys.argv[1] if len(sys.argv) > 1 else "bm25"
 if method == "bm25":
@@ -48,7 +48,8 @@ def correct_ids(unit, pages_text):
     return ids
 
 
-ws = load_workbook("eval/answer_key.xlsx")["Answer Key"]
+ws = load_workbook(os.environ.get("RAG_KEY", "eval/answer_key.xlsx"))["Answer Key"]
+
 elapsed = 0.0
 results = []
 for row in ws.iter_rows(min_row=2, values_only=True):
@@ -67,7 +68,8 @@ print(f"Retrieval score: {hits}/{len(results)} = {hits / len(results):.0%}")
 print(f"Average search time: {elapsed / len(results):.2f} seconds per question")
 for t in ["Normal", "Tricky", "Multi-hop"]:
     rs = [r for r in results if r[1] == t]
-    print(f"  {t}: {sum(r[2] for r in rs)}/{len(rs)}")
+    if rs:
+        print(f"  {t}: {sum(r[2] for r in rs)}/{len(rs)}")
 
 print("\nMissed questions:")
 for q_no, qtype, hit, top, correct in results:
@@ -75,3 +77,7 @@ for q_no, qtype, hit, top, correct in results:
         print(f"Q{q_no} ({qtype})")
         print(f"   top {K}:", top)
         print("   correct:", correct)
+
+MIN_SCORE = float(os.environ.get("MIN_SCORE", "0"))
+if hits / len(results) < MIN_SCORE:
+    raise SystemExit(f"FAILED: score {hits / len(results):.0%} is below the minimum {MIN_SCORE:.0%}")

@@ -1,13 +1,16 @@
 import json
+import os
 import re
 from rank_bm25 import BM25Okapi
+
+DATA = os.environ.get("RAG_DATA", "data")
 
 
 def tokenize(text):
     return re.findall(r"[a-z0-9]+", text.lower())
 
 
-with open("data/chunks_page.json", encoding="utf-8") as f:
+with open(os.path.join(DATA, "chunks_page.json"), encoding="utf-8") as f:
     chunks = json.load(f)
 
 bm25 = BM25Okapi([tokenize(c["text"]) for c in chunks])
