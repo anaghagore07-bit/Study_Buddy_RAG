@@ -1,0 +1,22 @@
+name: retrieval-test
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install the two small tools the test needs
+        run: pip install rank_bm25 openpyxl
+      - name: Run the keyword-search test on the sample data
+        env:
+          RAG_DATA: sample
+          RAG_KEY: sample/answer_key.xlsx
+          MIN_SCORE: "0.8"
+        run: python src/run_eval.py bm25 1

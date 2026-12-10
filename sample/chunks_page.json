@@ -1,0 +1,74 @@
+[
+  {
+    "id": "unit1.pdf-p1",
+    "file": "unit1.pdf",
+    "page": 1,
+    "text": "An agent is anything that observes its surroundings through sensors and changes them through actuators. A thermostat and a self-driving car are both agents."
+  },
+  {
+    "id": "unit1.pdf-p2",
+    "file": "unit1.pdf",
+    "page": 2,
+    "text": "A task can be described with four parts: the performance measure, the environment, the actuators and the sensors. Writing these down is the first step in designing an agent."
+  },
+  {
+    "id": "unit1.pdf-p3",
+    "file": "unit1.pdf",
+    "page": 3,
+    "text": "A rational agent picks the action that is expected to give the best value of its performance measure, using what it has perceived so far."
+  },
+  {
+    "id": "unit2.pdf-p1",
+    "file": "unit2.pdf",
+    "page": 1,
+    "text": "A star search always expands the node with the smallest value of f. The value f adds the cost already paid to reach the node and an estimate of the cost still to come."
+  },
+  {
+    "id": "unit2.pdf-p2",
+    "file": "unit2.pdf",
+    "page": 2,
+    "text": "Hill climbing keeps moving to a better neighbouring state. It can stop on a local maximum or on a flat area, even when a better solution exists elsewhere."
+  },
+  {
+    "id": "unit2.pdf-p3",
+    "file": "unit2.pdf",
+    "page": 3,
+    "text": "Breadth first search explores level by level and needs a lot of memory because it stores every node of the current level. Depth first search stores only the current path, so it needs much less memory."
+  },
+  {
+    "id": "unit3.pdf-p1",
+    "file": "unit3.pdf",
+    "page": 1,
+    "text": "In a two player game, minimax lets one player try to make the score as high as possible while the other player tries to make it as low as possible."
+  },
+  {
+    "id": "unit3.pdf-p2",
+    "file": "unit3.pdf",
+    "page": 2,
+    "text": "Alpha beta pruning cuts off parts of the game tree that cannot change the final choice. The answer stays the same, but fewer positions are examined."
+  },
+  {
+    "id": "unit4.pdf-p1",
+    "file": "unit4.pdf",
+    "page": 1,
+    "text": "Modus ponens is a rule of inference. When we know that P implies Q and we also know P, we may conclude Q."
+  },
+  {
+    "id": "unit4.pdf-p2",
+    "file": "unit4.pdf",
+    "page": 2,
+    "text": "In first order logic the universal quantifier is written as an upside-down A. It states that a property holds for every object in the domain."
+  },
+  {
+    "id": "unit5.pdf-p1",
+    "file": "unit5.pdf",
+    "page": 1,
+    "text": "Goal stack planning keeps goals on a stack. To reach a goal it picks an action, then pushes the conditions that action needs as new sub goals and solves them first."
+  },
+  {
+    "id": "unit5.pdf-p2",
+    "file": "unit5.pdf",
+    "page": 2,
+    "text": "A partial order plan only fixes the order of actions that depend on each other. Actions that are independent can be left unordered."
+  }
+]
